@@ -43,11 +43,11 @@ function hydrate(){for(const id of inputs){const el=$(id);if(!el)continue;if(el.
 function read(){for(const id of inputs){const el=$(id);if(!el)continue;cfg[id]=el.type==='checkbox'?el.checked:el.value}cfg.refresh=Math.max(2,Math.min(60,Number(cfg.refresh)||5));}
 function save(){read();try{localStorage.setItem(key,JSON.stringify(cfg));$('message').textContent='Saved for '+(cfg.playerOverride||routeName||'default')+'.';applyStyle();connect();return true}catch(e){$('message').textContent='Save failed: '+e.message;return false}}
 function rgba(hex,opacity){let h=String(hex||'').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))h='12191f';return 'rgba('+parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)+','+(opacity/100)+')'}
-function applyStyle(){const root=document.documentElement.style;const accent=cfg.teamColor||teamHex(currentPlayer?.team);root.setProperty('--accent',accent);root.setProperty('--accent-opacity',Number(cfg.accentOpacity)/100);root.setProperty('--text',cfg.textColor);root.setProperty('--card',rgba(cfg.cardColor,cfg.opacity));root.setProperty('--radius',cfg.radius+'px');root.setProperty('--font',cfg.font||'Arial, sans-serif');root.setProperty('--scale',Number(cfg.size)/100);root.setProperty('--pad',cfg.padding+'px');root.setProperty('--gap',cfg.gap+'px');$('card').style.borderColor=cfg.border?accent:'transparent';$('card').style.borderWidth=cfg.border?'2px':'0';document.querySelector('#card::before');}
+function applyStyle(){const root=document.documentElement.style;const accent=cfg.teamColor||teamHex(currentPlayer?.team);root.setProperty('--accent',accent);root.setProperty('--accent-opacity',Number(cfg.accentOpacity)/100);root.setProperty('--icon',cfg.iconColor||'#ffffff');root.setProperty('--text',cfg.textColor);root.setProperty('--card',rgba(cfg.cardColor,cfg.opacity));root.setProperty('--radius',cfg.radius+'px');root.setProperty('--font',cfg.font||'Arial, sans-serif');root.setProperty('--scale',Number(cfg.size)/100);root.setProperty('--pad',cfg.padding+'px');root.setProperty('--gap',cfg.gap+'px');$('card').style.borderColor=cfg.border?accent:'transparent';$('card').style.borderWidth=cfg.border?'2px':'0';document.querySelector('#card::before');}
 function teamHex(team){const t=String(team||'').toLowerCase();return ({green:'#19c94b',red:'#d9232c',yellow:'#d4d900',blue:'#1747dd'})[t]||'#23ce52'}
 function statVal(p,keys){for(const k of keys){let v=p?.[k];if(v!==undefined&&v!==null&&v!=='')return v}return 0}
 function n(v){return Number(v||0).toLocaleString('en-GB',{maximumFractionDigits:2})}
-function money(v){return '£'+Number(v||0).toLocaleString('en-GB',{maximumFractionDigits:0})}
+function money(v){return '$'+Number(v||0).toLocaleString('en-GB',{maximumFractionDigits:0})}
 let currentPlayer=null;
 function stat(key,label,value,icon){if(!cfg['show'+key])return '';return '<div class="stat" title="'+label+'"><span class="icon">'+esc(cfg['icon'+key]||icon)+'</span><span class="statValue">'+esc(String(value))+'</span></div>'}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -61,5 +61,6 @@ function connect(){clearInterval(timer);refresh();timer=setInterval(refresh,Math
 hydrate();applyStyle();connect();$('gear').addEventListener('click',()=>$('settings').classList.toggle('open'));$('close').addEventListener('click',()=>$('settings').classList.remove('open'));$('save').addEventListener('click',save);$('reset').addEventListener('click',()=>{cfg={...defaults};hydrate();save()});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('settings').classList.remove('open');if(e.key.toLowerCase()==='h')$('settings').classList.toggle('open')});window.addEventListener('pagehide',()=>{clearInterval(timer)});
 })();
 </script></body></html>
+
 
 
