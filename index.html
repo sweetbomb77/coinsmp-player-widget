@@ -6,7 +6,7 @@
 body{display:grid;place-items:center;padding:8px}
 #card{width:min(100%,760px);min-height:min(150px,100%);max-height:100%;padding:var(--pad);border-radius:var(--radius);background:var(--card);border:2px solid color-mix(in srgb,var(--accent) 72%,transparent);box-shadow:0 10px 30px #0005;display:flex;align-items:center;gap:clamp(8px,1.5vw,18px);position:relative;overflow:hidden}
 #card::before{content:"";position:absolute;inset:0;background:var(--accent);opacity:var(--accent-opacity,.10);pointer-events:none}
-#identity,#stats{position:relative;z-index:1}#identity{display:flex;align-items:center;gap:14px;min-width:0;flex:0 1 42%}
+#identity,#stats{position:relative;z-index:1}#identity{display:flex;align-items:center;gap:14px;min-width:0;flex:0 1 34%}
 #avatarWrap{width:clamp(42px,calc(8vw * var(--scale)),92px);height:clamp(42px,calc(8vw * var(--scale)),92px);max-height:16vh;flex:none;border-radius:16px;overflow:hidden;background:#1118;border:2px solid #fff7;display:grid;place-items:center;font-size:38px}
 #avatar{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 #copy{min-width:0}.name{font-size:clamp(14px,calc(var(--name-size) * var(--scale)),56px);font-weight:900;line-height:1.08;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 2px 4px #0008}
@@ -36,7 +36,7 @@ label{display:flex;align-items:center;justify-content:space-between;gap:10px;mar
 (()=>{const $=id=>document.getElementById(id),API_DEFAULT='https://coinsmpapiworker.tom-hey.workers.dev/api/stats';let timer;
 const routeName=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'').replace(/\.html?$/i,'');
 const key='coinsmp-personal-widget:'+((routeName||'default').toLowerCase());
-const defaults={playerOverride:'',apiUrl:API_DEFAULT,refresh:5,showAvatar:true,showName:true,showTeam:true,showTier:true,showOnline:true,showBalance:true,showKills:true,showDeaths:true,showCaptures:true,showWins:false,showKdr:false,showExtra:false,teamColor:'',textColor:'#ffffff',cardColor:'#12191f',opacity:82,accentOpacity:10,font:'Arial, Helvetica, sans-serif',size:100,nameSize:38,statSize:26,radius:24,padding:18,gap:12,border:true,iconBalance:'＄',iconKills:'⚔',iconDeaths:'☠',iconCaptures:'⚑',iconWins:'🏆',iconColor:'#ffffff'};
+const defaults={playerOverride:'',apiUrl:API_DEFAULT,refresh:5,showAvatar:true,showName:true,showTeam:true,showTier:true,showOnline:true,showBalance:true,showKills:true,showDeaths:true,showCaptures:true,showWins:false,showKdr:false,showExtra:false,teamColor:'',textColor:'#ffffff',cardColor:'#12191f',opacity:82,accentOpacity:10,font:'Arial, Helvetica, sans-serif',size:100,nameSize:34,statSize:22,radius:24,padding:18,gap:12,border:true,iconBalance:'＄',iconKills:'⚔',iconDeaths:'☠',iconCaptures:'⚑',iconWins:'🏆',iconColor:'#ffffff'};
 let cfg={...defaults};try{cfg={...cfg,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
 const fields=Object.keys(defaults);const inputs=fields;
 function hydrate(){for(const id of inputs){const el=$(id);if(!el)continue;if(el.type==='checkbox')el.checked=!!cfg[id];else el.value=cfg[id]??''}}
@@ -61,6 +61,7 @@ function connect(){clearInterval(timer);refresh();timer=setInterval(refresh,Math
 hydrate();applyStyle();connect();$('gear').addEventListener('click',()=>$('settings').classList.toggle('open'));$('close').addEventListener('click',()=>$('settings').classList.remove('open'));$('save').addEventListener('click',save);$('reset').addEventListener('click',()=>{cfg={...defaults};hydrate();save()});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('settings').classList.remove('open');if(e.key.toLowerCase()==='h')$('settings').classList.toggle('open')});window.addEventListener('pagehide',()=>{clearInterval(timer)});
 })();
 </script></body></html>
+
 
 
 
