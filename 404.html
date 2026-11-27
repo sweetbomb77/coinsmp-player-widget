@@ -36,8 +36,8 @@ label{display:flex;align-items:center;justify-content:space-between;gap:10px;mar
 (()=>{const $=id=>document.getElementById(id),API_DEFAULT='https://coinsmpapiworker.tom-hey.workers.dev/api/stats';let timer;
 const routeName=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'').replace(/\.html?$/i,'');
 const key='coinsmp-personal-widget:'+((routeName||'default').toLowerCase());
-const defaults={playerOverride:'',apiUrl:API_DEFAULT,refresh:5,showAvatar:true,showName:true,showTeam:true,showTier:true,showOnline:true,showBalance:true,showKills:true,showDeaths:true,showCaptures:true,showWins:false,showKdr:false,showExtra:false,teamColor:'',textColor:'#ffffff',cardColor:'#12191f',opacity:82,accentOpacity:10,font:'Arial, Helvetica, sans-serif',size:100,nameSize:34,statSize:22,radius:24,padding:18,gap:12,border:true,iconBalance:'＄',iconKills:'⚔',iconDeaths:'☠',iconCaptures:'⚑',iconWins:'🏆',iconColor:'#ffffff'};
-let cfg={...defaults};try{cfg={...cfg,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
+const defaults={playerOverride:'',apiUrl:API_DEFAULT,refresh:5,showAvatar:true,showName:true,showTeam:true,showTier:true,showOnline:true,showBalance:true,showKills:true,showDeaths:true,showCaptures:true,showWins:false,showKdr:false,showExtra:false,teamColor:'',textColor:'#ffffff',cardColor:'#12191f',opacity:82,accentOpacity:10,font:'Arial, Helvetica, sans-serif',size:100,nameSize:34,statSize:22,radius:24,padding:18,gap:12,border:true,iconBalance:'＄',settingsVersion:2,iconKills:'⚔',iconDeaths:'☠',iconCaptures:'⚑',iconWins:'🏆',iconColor:'#ffffff'};
+let cfg={...defaults};try{const saved=JSON.parse(localStorage.getItem(key)||'{}');cfg={...cfg,...saved};if(Number(saved.settingsVersion||0)<2){cfg.showBalance=true;cfg.settingsVersion=2;localStorage.setItem(key,JSON.stringify(cfg))}}catch{}
 const fields=Object.keys(defaults);const inputs=fields;
 function hydrate(){for(const id of inputs){const el=$(id);if(!el)continue;if(el.type==='checkbox')el.checked=!!cfg[id];else el.value=cfg[id]??''}}
 function read(){for(const id of inputs){const el=$(id);if(!el)continue;cfg[id]=el.type==='checkbox'?el.checked:el.value}cfg.refresh=Math.max(2,Math.min(60,Number(cfg.refresh)||5));}
@@ -47,7 +47,7 @@ function applyStyle(){const root=document.documentElement.style;const accent=cfg
 function teamHex(team){const t=String(team||'').toLowerCase();return ({green:'#19c94b',red:'#d9232c',yellow:'#d4d900',blue:'#1747dd'})[t]||'#23ce52'}
 function statVal(p,keys){for(const k of keys){let v=p?.[k];if(v!==undefined&&v!==null&&v!=='')return v}return 0}
 function n(v){return Number(v||0).toLocaleString('en-GB',{maximumFractionDigits:2})}
-function money(v){return '$'+Number(v||0).toLocaleString('en-GB',{maximumFractionDigits:0})}
+function money(v){return Number(v||0).toLocaleString('en-GB',{maximumFractionDigits:0})}
 let currentPlayer=null;
 function stat(key,label,value,icon){if(!cfg['show'+key])return '';return '<div class="stat" title="'+label+'"><span class="icon">'+esc(cfg['icon'+key]||icon)+'</span><span class="statValue">'+esc(String(value))+'</span></div>'}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -61,6 +61,7 @@ function connect(){clearInterval(timer);refresh();timer=setInterval(refresh,Math
 hydrate();applyStyle();connect();$('gear').addEventListener('click',()=>$('settings').classList.toggle('open'));$('close').addEventListener('click',()=>$('settings').classList.remove('open'));$('save').addEventListener('click',save);$('reset').addEventListener('click',()=>{cfg={...defaults};hydrate();save()});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('settings').classList.remove('open');if(e.key.toLowerCase()==='h')$('settings').classList.toggle('open')});window.addEventListener('pagehide',()=>{clearInterval(timer)});
 })();
 </script></body></html>
+
 
 
 
