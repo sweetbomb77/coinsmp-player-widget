@@ -16,7 +16,7 @@ body{display:grid;place-items:center;padding:8px}
 #stats{flex:1;min-width:0;display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));align-items:stretch;justify-content:stretch;gap:0}
 .stat{min-width:0;padding:clamp(4px,.7vw,10px);display:flex;align-items:center;gap:clamp(4px,.7vw,9px);border-left:1px solid #fff5;font-size:clamp(10px,calc(var(--stat-size) * var(--scale)),42px);overflow:hidden;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 .icon{font-size:1.05em;line-height:1;color:var(--icon,#fff);text-shadow:0 2px 4px #0009}
-.statValue{min-width:0;overflow:hidden;text-overflow:ellipsis}.stat-balance .statValue{font-size:clamp(11px,calc(var(--stat-size) * .78 * var(--scale)),32px);text-overflow:clip}
+.statValue{min-width:0;overflow:hidden;text-overflow:ellipsis}.stat-balance .statValue{text-overflow:clip}
 #status{position:fixed;left:10px;bottom:8px;z-index:4;font:12px Arial,sans-serif;color:#fff;background:#111b;border-radius:6px;padding:5px 8px;opacity:0;pointer-events:none}#status.show{opacity:1}
 #gear{position:fixed;right:10px;bottom:10px;z-index:20;width:40px;height:40px;border:1px solid #aab3c0;border-radius:50%;background:#111d;color:#fff;font-size:20px;cursor:pointer}
 #settings{display:none;position:fixed;z-index:19;right:12px;top:12px;width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;padding:16px;background:#111e2af7;border:1px solid #718092;border-radius:14px;box-shadow:0 10px 35px #000b;font:14px/1.4 Arial,sans-serif}
@@ -61,6 +61,7 @@ function connect(){clearInterval(timer);refresh();timer=setInterval(refresh,Math
 hydrate();applyStyle();connect();$('gear').addEventListener('click',()=>$('settings').classList.toggle('open'));$('close').addEventListener('click',()=>$('settings').classList.remove('open'));$('save').addEventListener('click',save);$('reset').addEventListener('click',()=>{cfg={...defaults};hydrate();save()});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('settings').classList.remove('open');if(e.key.toLowerCase()==='h')$('settings').classList.toggle('open')});window.addEventListener('pagehide',()=>{clearInterval(timer)});
 })();
 </script></body></html>
+
 
 
 
